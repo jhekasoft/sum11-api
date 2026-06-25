@@ -1,0 +1,42 @@
+package sum
+
+import (
+	"log"
+	"sum11-api/modules/sum/handler"
+	"sum11-api/modules/sum/models"
+	"sum11-api/modules/sum/repository"
+	"sum11-api/modules/sum/service"
+
+	internalModels "github.com/jhekasoft/e-backend/models"
+)
+
+type SumModule struct {
+}
+
+func (m *SumModule) Name() string {
+	return "Sum"
+}
+
+func (m *SumModule) Run(c *internalModels.Core) error {
+	// Migrations
+	c.DB.AutoMigrate(&models.Article{})
+	result := c.DB.Exec(`CREATE INDEX IF NOT EXISTS "search_idx"
+ON "sum_articles" USING GIN (to_tsvector('ukrainian', title))`)
+	if result.Error != nil {
+		log.Println(result.Error)
+	}
+
+	repo := repository.NewRepository(c.DB)
+	services := service.NewService(repo)
+	h := handler.NewHandler(services)
+
+	c.Echo.GET("/sum/articles", h.GetList)
+	c.Echo.GET("/sum/articles/:word", h.GetWord)
+	c.Echo.POST("/sum/import", h.Import) // TODO: move to the cmd
+
+	return nil
+}
+
+func NewModule() internalModels.Module {
+	return &SumModule{}
+}

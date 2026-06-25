@@ -1,0 +1,19 @@
+[Unit]
+Description=sum11-api
+After=network-online.target
+Wants=network-online.target systemd-networkd-wait-online.service
+
+StartLimitIntervalSec=500
+StartLimitBurst=5
+
+[Service]
+Restart=on-failure
+RestartSec=5s
+
+User=root
+
+WorkingDirectory=/opt/sum11-api
+ExecStart=/opt/sum11-api/sum11-api serve
+
+[Install]
+WantedBy=multi-user.target
