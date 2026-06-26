@@ -4,7 +4,7 @@ go 1.26.4
 
 require (
 	github.com/glebarez/sqlite v1.11.0
-	github.com/jhekasoft/e-backend v0.6.1
+	github.com/jhekasoft/e-backend v0.7.2
 	github.com/labstack/echo/v4 v4.15.4
 	github.com/spf13/cobra v1.8.1
 	github.com/spf13/viper v1.19.0
@@ -14,6 +14,7 @@ require (
 require (
 	github.com/dustin/go-humanize v1.0.1 // indirect
 	github.com/eclipse/paho.mqtt.golang v1.5.1 // indirect
+	github.com/fatih/color v1.19.0 // indirect
 	github.com/fsnotify/fsnotify v1.7.0 // indirect
 	github.com/gabriel-vasile/mimetype v1.4.13 // indirect
 	github.com/glebarez/go-sqlite v1.21.2 // indirect
